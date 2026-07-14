@@ -1,0 +1,42 @@
+# criteria.yaml — what you're actually looking for.
+#
+# This drives the "does this even fit what I want" half of the fit score
+# (profile.yaml drives the "am I qualified" half). Be honest and specific,
+# especially in dealbreakers — vague criteria produce vague scoring.
+#
+# Copy this file to criteria.yaml and fill it in.
+
+roles:
+  titles: ["Senior Backend Engineer", "Staff Software Engineer", "Backend Tech Lead"]
+  seniority: ["senior", "staff"]           # words that should appear in the posting's title/level
+  industries_preferred: ["fintech", "developer tools"]
+  industries_excluded: ["adtech", "gambling"]
+
+compensation:
+  currency: "USD"
+  base_min: 170000
+  total_comp_min: 220000                   # base + bonus + equity, annualized estimate
+  negotiable: true
+
+location:
+  mode: ["remote", "hybrid"]               # any of: remote | hybrid | onsite
+  hybrid_max_days_onsite: 2
+  cities: ["Seattle, WA", "Portland, OR"]  # only matters if mode includes hybrid/onsite
+  visa_sponsorship_needed: false
+  relocation_ok: false
+
+# Anything on this list, if the posting clearly states it, should tank the
+# score and be called out explicitly rather than averaged away.
+dealbreakers:
+  - "On-call heavier than 1 week per month"
+  - "Return-to-office mandate beyond hybrid"
+  - "Requires security clearance"
+
+# Doesn't affect pass/fail, but should nudge the score and get mentioned
+# in the rationale when present.
+nice_to_haves:
+  - "Small team (<50 engineers)"
+  - "Primarily Python or TypeScript"
+  - "Established on-call rotation with a real error budget"
+
+status: active   # active | paused — pause to stop surfacing new postings for scoring
